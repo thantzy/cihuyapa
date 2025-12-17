@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Youuuu💙</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #6a5acd, #8a2be2, #4169e1);
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 30px;
+      animation: fade 1s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    button {
+      background: linear-gradient(135deg, #7b68ee, #da70d6);
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 26px;
+      animation: fall linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .page1 h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      margin-bottom: 25px;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #cdb4ff; }
+      to { text-shadow: 0 0 30px #f3d9ff; }
+    }
+
+    .bg-fall {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-fall img {
+      position: absolute;
+      top: -150px;
+      width: 90px;
+      border-radius: 12px;
+      opacity: 0.25;
+      animation: bgPhotoFall linear infinite;
+      filter: blur(0.5px);
+    }
+
+    @keyframes bgPhotoFall {
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    .page2-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .slider {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding: 30px 20px;
+      scroll-snap-type: x mandatory;
+      justify-content: center;
+    }
+
+    .slider::-webkit-scrollbar { display: none; }
+
+    .frame {
+      padding: 15px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.1));
+      box-shadow: 0 0 25px rgba(255,255,255,0.25);
+    }
+
+    .card {
+      width: 260px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 10px;
+      scroll-snap-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .nav {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .letter {
+      max-width: 700px;
+      background: rgba(0,0,0,0.25);
+      padding: 35px;
+      border-radius: 25px;
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 768px) {
+      .card { width: 200px; }
+      .bg-fall img { width: 65px; opacity: 0.18; }
+      button { font-size: 14px; padding: 12px 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .card { width: 170px; }
+      .nav { flex-wrap: wrap; }
+    }
+
+    .page2-text {
+    max-width: 700px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    opacity: 0.9;
+    text-shadow: 0 0 15px rgba(255,255,255,0.35);
+    animation: textFloat 4s ease-in-out infinite;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    }
+
+    @keyframes textFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 768px) {
+    .page2-text {
+        font-size: 0.95rem;
+        padding: 0 10px;
+    }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="flower" style="left:10%; animation-duration:14s">🌸</div>
+  <div class="flower" style="left:30%; animation-duration:18s">🌷</div>
+  <div class="flower" style="left:50%; animation-duration:12s">🌼</div>
+  <div class="flower" style="left:70%; animation-duration:20s">🌺</div>
+  <div class="flower" style="left:90%; animation-duration:16s">💐</div>
+
+  <section class="page page1 active">
+    <h1>Enggar Lestari Adiyuta💙</h1>
+    <p style="margin-bottom:35px">Aku buat sesuatu buat kamu hehe...Gabut aja</p>
+    <button onclick="goPage(2)">Buka 💜</button>
+  </section>
+
+  <section class="page page2">
+    <div class="bg-fall" id="bgFall"></div>
+
+    <div class="page2-content">
+      <h2 style="margin-bottom:20px">Foto Kamuuu Hahayyyy <3</h2>
+
+      <p class="page2-text">
+        Haiii ini cewek aku yahh? cantikk bingitttt<br>
+        semangatt terus yaa cantikk hehe 💜
+      </p>
+
+      <div class="slider">
+        <div class="frame"><div class="card"><img src="enggarrr1.jpg"></div></div>
+        <div class="frame"><div class="card"><img src="enggar2.jpg"></div></div>
+        <div class="frame"><div class="card"><img src="enggar3.jpg"></div></div>
+      </div>
+
+      <div class="nav">
+        <button onclick="goPage(1)">⬅</button>
+        <button onclick="goPage(3)">➡</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page page3">
+    <div class="letter">
+      <h2 style="margin-bottom:15px; font-family:'Great Vibes', cursive; font-size:2.5rem">Dibaca yaaa Sayang</h2>
+      <p>
+        Haiii cantikkk, Semangatt terus yaaa… 
+        Aku tau kok kamu capee banget lebih cape dari aku... 
+        tugas dan laporan nya banyakk sekalii... 
+        Hebat, kamu hebat bisa sekuat itu... 
+        Gaboleh Putus asa yaa cantikk.. 
+        Aku ada disini buat nemenin kamuu okaaiii? 
+        Bilang ke aku apa yang lagi kamu mau, 
+        dan ceritain semua hal yang kamu alamin hari ini, 
+        aku tunggu cerita dari kamuu yaa cantikk... 
+        Semangatt teruss cantikkk nyaa akuuu 🫶🏻
+      </p>
+    </div>
+    <div class="nav">
+      <button onclick="goPage(2)">⬅ Kembali</button>
+    </div>
+  </section>
+
+  <audio loop autoplay>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function goPage(n) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelector('.page' + n).classList.add('active');
+    }
+
+    const photos = [
+      'enggar2.jpg',
+      'enggarrr1.jpg',
+      'enggar3.jpg'
+    ];
+
+    function createBgPhoto() {
+      const page2 = document.querySelector('.page2');
+      if (!page2.classList.contains('active')) return;
+
+      const bg = document.getElementById('bgFall');
+      const img = document.createElement('img');
+
+      img.src = photos[Math.floor(Math.random() * photos.length)];
+      img.style.left = Math.random() * 100 + '%';
+      img.style.animationDuration = (15 + Math.random() * 15) + 's';
+
+      bg.appendChild(img);
+      setTimeout(() => img.remove(), 30000);
+    }
+
+    setInterval(createBgPhoto, 1200);
+  </script>
+
+</body>
+</html>
